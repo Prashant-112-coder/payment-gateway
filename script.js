@@ -104,6 +104,11 @@ function showPurchaseOptions(product) {
 }
 
 function downloadFree(productId) {
+  const status = document.getElementById("paymentStatus");
+  if (status) {
+    status.textContent = "Preparing your free download…";
+    status.dataset.state = "loading";
+  }
   window.location.href = `${FREE_DOWNLOAD_BASE}/${encodeURIComponent(productId)}`;
 }
 
