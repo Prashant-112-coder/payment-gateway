@@ -71,7 +71,7 @@
       <p id="checkoutProductName">Selected template</p><div class="checkout-amount" id="checkoutAmount">₹49</div>
       <div id="paymentChoices" class="modal-actions">
         <button id="razorpayChoice" class="primary-btn full-btn" type="button">Pay with Razorpay</button>
-        <button id="upiChoice" class="secondary-modal-btn" type="button">Pay with UPI</button>
+        <button id="upiChoice" class="secondary-modal-btn" type="button" onclick="startUpi()">Pay with UPI</button>
         <button class="secondary-modal-btn" type="button" onclick="closeCheckout()">Cancel</button>
       </div>
       <div id="upiFlow" hidden>
@@ -94,6 +94,6 @@
       <div class="modal-actions"><button id="downloadButton" class="primary-btn full-btn" type="button">Download template</button><button class="secondary-modal-btn" type="button" onclick="closeModal()">Done</button></div>
     </div>
   </div>
-  <script src="script.js"></script>
+  <script src="script.js?v=upi-click-fix-1"></script>
 </body>
 </html>
