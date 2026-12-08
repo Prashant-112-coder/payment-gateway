@@ -40,7 +40,7 @@ function renderProducts(products){
     card.innerHTML='<div class="corner-tag">'+t[0]+'</div><div class="catalog-preview"><div class="paper-preview"><div class="p-head"></div><div class="p-line accent"></div><div class="p-line"></div><div class="p-line short"></div><div class="p-line"></div><div class="p-line short"></div></div></div><div class="catalog-content"><div class="catalog-kicker">RESUMECRAFT ORIGINAL</div><div class="catalog-title-slot"></div><div class="catalog-description-slot"></div><div class="catalog-tags">'+t.map(x=>"<span>✓ "+x+"</span>").join("")+'</div><div class="catalog-footer"><div class="catalog-price"><small>PER TEMPLATE</small><strong>₹49</strong></div><button class="primary-btn catalog-buy" type="button">Buy template →</button></div></div>';
     card.querySelector(".catalog-title-slot").replaceWith(safeName);
     card.querySelector(".catalog-description-slot").replaceWith(desc);
-    card.querySelector(".catalog-buy").addEventListener("click",()=>choosePayment(p));
+    card.querySelector(".catalog-buy").onclick=()=>choosePayment(p);
     grid.appendChild(card);
   });
 }
@@ -125,7 +125,13 @@ async function startUpi(){
     document.getElementById("paymentChoices").hidden=true;
     document.getElementById("upiFlow").hidden=false;
     status("UPI payment request created. Complete the payment and submit the UTR.","loading");
-  }catch(e){status(e.message,"error");}
+  }catch(e){
+    const message=document.getElementById("upiPaymentMessage");
+    if(message)message.textContent="UPI could not start: "+e.message;
+    status("UPI could not start: "+e.message,"error");
+    document.getElementById("paymentChoices").hidden=false;
+    document.getElementById("upiFlow").hidden=true;
+  }
   finally{setCheckoutBusy(false);}
 }
 async function submitUtr(){
@@ -173,6 +179,8 @@ function closeModal(){hideModal("successModal");}
 function scrollToProduct(){document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});}
 document.getElementById("razorpayChoice")?.addEventListener("click",startRazorpay);
 document.getElementById("upiChoice")?.addEventListener("click",startUpi);
+// Expose checkout handlers for the explicit inline fallback in the HTML.
+window.startUpi=startUpi;
 document.getElementById("submitUtrButton")?.addEventListener("click",submitUtr);
 document.getElementById("checkUpiStatusButton")?.addEventListener("click",checkUpiStatus);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCheckout();}});
