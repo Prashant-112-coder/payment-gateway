@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const money=v=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format((Number(v)||0)/100);
 const date=v=>v?new Date(v).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";
 const esc=v=>String(v==null?"":v).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]||c});
-let dashboard={summary:{},daily:[],recent:[]},orders=[];
+let dashboard={summary:{},daily:[],recent:[]},orders=[],upiSubmissions=[];
 
 async function api(path,options){
   options=options||{};
@@ -38,6 +38,7 @@ async function load(){
   try{
     dashboard=await api("/admin/dashboard");
     orders=(await api("/admin/orders?limit=100")).orders||[];
+    try{upiSubmissions=(await api("/admin/upi-pending")).submissions||[]}catch(e){upiSubmissions=[];}
     render();
   }catch(e){alert(e.message)}
 }
@@ -65,6 +66,7 @@ function render(){
   renderOrders();
   renderCustomers();
   renderDownloads();
+  renderUpiQueue();
 }
 function status(v){return '<span class="pill '+String(v).toLowerCase()+'">'+esc(v)+"</span>"}
 function table(headers,rows){
@@ -102,6 +104,27 @@ function renderDownloads(){
     return [esc(o.order_number),customerCell(o),esc(o.product),(o.download_count||0)+" / "+(o.max_downloads||5),date(o.last_downloaded_at),date(o.expires_at)]
   }));
 }
+
+function renderUpiQueue(){
+  const host=$("#upiQueue");if(!host)return;
+  if(!upiSubmissions.length){host.innerHTML='<p class="sub">No UPI submissions are waiting for review.</p>';return;}
+  host.innerHTML=table(["Order","Customer","Template","Amount","UTR","Submitted","Decision"],upiSubmissions.map(function(o){
+    const actions='<div class="review-actions"><button class="review-approve" data-order="'+esc(o.order_number)+'" data-decision="approve">Approve</button><button class="review-reject" data-order="'+esc(o.order_number)+'" data-decision="reject">Reject</button></div>';
+    return ["<strong>"+esc(o.order_number)+"</strong>",customerCell(o),esc(o.product),money(o.amount),"<strong>"+esc(o.upi_transaction_id)+"</strong>",date(o.upi_submitted_at),actions];
+  }));
+  host.querySelectorAll("[data-decision]").forEach(function(btn){
+    btn.onclick=async function(){
+      const order=btn.dataset.order,decision=btn.dataset.decision;
+      const prompt=decision==="approve"?"Confirm ₹49 credit in your bank/UPI account and match the UTR before approving.":"Reject this submitted UTR?";
+      if(!confirm(prompt))return;
+      btn.disabled=true;
+      try{await api("/admin/upi/"+encodeURIComponent(order)+"/decision",{method:"POST",body:JSON.stringify({decision:decision})});await load();}
+      catch(e){alert(e.message);btn.disabled=false;}
+    };
+  });
+}
+$("#refreshUpi") && ($("#refreshUpi").onclick=load);
+
 document.querySelectorAll("[data-page]").forEach(function(btn){
   btn.onclick=function(){
     document.querySelectorAll("main section").forEach(function(s){s.classList.add("hidden")});
