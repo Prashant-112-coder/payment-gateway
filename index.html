@@ -7,190 +7,91 @@
   <meta name="theme-color" content="#070b14" />
   <title>ResumeCraft — Career Templates That Get Noticed</title>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js" defer></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="announcement">Launch offer · Premium ATS-friendly templates from ₹49</div>
-
+  <div class="announcement">Premium ATS-friendly templates · ₹49 each · Secure checkout</div>
   <header class="site-header">
     <nav class="nav-bar">
-      <a class="brand" href="#" aria-label="ResumeCraft home">
-        <span class="brand-mark">R</span>
-        ResumeCraft
-      </a>
-      <div class="nav-links">
-        <a href="#products">Products</a>
-        <a href="#why">Why ResumeCraft</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <button class="nav-cta buy-button" onclick="scrollToProduct()">Get the template</button>
+      <a class="brand" href="#" aria-label="ResumeCraft home"><span class="brand-mark">R</span>ResumeCraft</a>
+      <div class="nav-links"><a href="#products">Products</a><a href="#why">Why ResumeCraft</a><a href="#faq">FAQ</a></div>
+      <button class="nav-cta" onclick="scrollToProduct()">Get the template</button>
     </nav>
   </header>
-
   <main>
     <section class="hero">
       <div class="hero-copy reveal">
         <span class="eyebrow">CAREER TOOLS · BUILT FOR MODERN JOB SEARCH</span>
         <h1>Make your first impression <span>impossible to ignore.</span></h1>
         <p class="hero-lead">Premium, editable and ATS-friendly career templates designed to help you present your work with clarity and confidence.</p>
-        <div class="hero-actions">
-          <button class="primary-btn buy-button" onclick="scrollToProduct()">Explore the resume pack <span>→</span></button>
-          <a href="#why" class="secondary-link">See what’s included</a>
-        </div>
-        <div class="trust-row">
-          <span>✓ ATS-friendly structure</span>
-          <span>✓ Editable layout</span>
-          <span>✓ Optional UPI support</span>
-        </div>
+        <div class="hero-actions"><button class="primary-btn" onclick="scrollToProduct()">Explore templates <span>→</span></button><a href="#why" class="secondary-link">See what’s included</a></div>
+        <div class="trust-row"><span>✓ ATS-friendly structure</span><span>✓ Editable layout</span><span>✓ Razorpay + UPI</span></div>
         <p id="paymentStatus" class="payment-status" role="status" aria-live="polite"></p>
       </div>
-
       <div class="hero-visual reveal delay-1">
-        <div class="glow"></div>
-        <div class="resume-sheet">
-          <div class="resume-top">
-            <div>
-              <div class="resume-name">ALEX MORGAN</div>
-              <div class="resume-role">FULL-STACK DEVELOPER</div>
-            </div>
-            <div class="resume-contact">Bengaluru · alex@email.com<br />github.com/alex</div>
-          </div>
-          <div class="resume-divider"></div>
-          <div class="resume-layout">
-            <div>
-              <div class="sheet-label">EXPERIENCE</div>
-              <div class="sheet-title">Senior Software Engineer</div>
-              <div class="sheet-line wide"></div>
-              <div class="sheet-line"></div>
-              <div class="sheet-line medium"></div>
-              <div class="sheet-title small-title">Software Engineer</div>
-              <div class="sheet-line wide"></div>
-              <div class="sheet-line"></div>
-            </div>
-            <div>
-              <div class="sheet-label">SKILLS</div>
-              <div class="skill-pill-row"><span>React</span><span>Node</span><span>Cloud</span></div>
-              <div class="skill-pill-row"><span>Java</span><span>SQL</span></div>
-              <div class="sheet-label space-top">EDUCATION</div>
-              <div class="sheet-line medium"></div>
-              <div class="sheet-line short"></div>
-            </div>
-          </div>
+        <div class="glow"></div><div class="resume-sheet">
+          <div class="resume-top"><div><div class="resume-name">ALEX MORGAN</div><div class="resume-role">FULL-STACK DEVELOPER</div></div><div class="resume-contact">Bengaluru · alex@email.com<br />github.com/alex</div></div>
+          <div class="resume-divider"></div><div class="resume-layout"><div><div class="sheet-label">EXPERIENCE</div><div class="sheet-title">Senior Software Engineer</div><div class="sheet-line wide"></div><div class="sheet-line"></div><div class="sheet-line medium"></div><div class="sheet-title small-title">Software Engineer</div><div class="sheet-line wide"></div><div class="sheet-line"></div></div><div><div class="sheet-label">SKILLS</div><div class="skill-pill-row"><span>React</span><span>Node</span><span>Cloud</span></div><div class="skill-pill-row"><span>Java</span><span>SQL</span></div><div class="sheet-label space-top">EDUCATION</div><div class="sheet-line medium"></div><div class="sheet-line short"></div></div></div>
         </div>
-        <div class="floating-card price-card"><span>Only</span><strong>₹49</strong></div>
-        <div class="floating-card check-card">✓ <span>ATS ready</span></div>
+        <div class="floating-card price-card"><span>Each template</span><strong>₹49</strong></div><div class="floating-card check-card">✓ <span>ATS ready</span></div>
       </div>
     </section>
-
-    <section class="stats-strip">
-      <div><strong>07</strong><span>Original templates</span></div>
-      <div><strong>ATS</strong><span>Readable structure</span></div>
-      <div><strong>₹49</strong><span>Each template</span></div>
-      <div><strong>∞</strong><span>Applications</span></div>
-    </section>
-
+    <section class="stats-strip"><div><strong>07</strong><span>Original templates</span></div><div><strong>ATS</strong><span>Readable structure</span></div><div><strong>₹49</strong><span>Each template</span></div><div><strong>2</strong><span>Payment methods</span></div></section>
     <section id="products" class="product-section section">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">THE RESUMECRAFT LIBRARY</span>
-          <h2>Pick your style.<br /><span>Download free. Support if you want.</span></h2>
-        </div>
-        <p>Seven original, editable resume templates built around clean typography, standard sections and ATS-friendly structure. Choose one for your target role and reuse it across applications.</p>
-      </div>
-
-      <div class="catalog-note">
-        <span>✓ Free download</span>
-        <span>💜 Optional UPI support</span>
-        <span>✓ No payment required</span>
-      </div>
-
+      <div class="section-heading"><div><span class="eyebrow">THE RESUMECRAFT LIBRARY</span><h2>Pick your style.<br /><span>Own your next opportunity.</span></h2></div><p>Seven original, editable resume templates built around clean typography, standard sections and ATS-friendly structure. Choose a template for your target role and reuse it across applications.</p></div>
+      <div class="catalog-note"><span>✓ Secure payment</span><span>₹49 per template</span><span>Razorpay or UPI</span><span>Protected download after verification</span></div>
       <div class="customer-fields catalog-customer-fields">
         <label>Name<input id="customerName" type="text" maxlength="100" autocomplete="name" placeholder="Your name" /></label>
         <label>Email <span>for your receipt</span><input id="customerEmail" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com" /></label>
       </div>
-
-      <div id="productGrid" class="product-grid" aria-live="polite">
-        <div class="catalog-loading">Loading the template library…</div>
-      </div>
-      <p class="ats-disclaimer">ATS scores are diagnostic and vary by checker and job description. The 85+/90+/95+ labels are ResumeCraft positioning tiers, not a guaranteed score or universal ATS pass mark.</p>
+      <div id="productGrid" class="product-grid" aria-live="polite"><div class="catalog-loading">Loading the template library…</div></div>
+      <p class="ats-disclaimer">ATS scores are diagnostic and vary by checker and job description. The 85+/90+/95+ labels are positioning tiers, not a guaranteed score or universal ATS pass mark.</p>
     </section>
-
     <section id="why" class="section benefits-section">
-      <div class="section-heading centered">
-        <span class="eyebrow">WHY RESUMECRAFT</span>
-        <h2>Less formatting.<br /><span>More focus on your story.</span></h2>
-      </div>
-      <div class="benefit-grid">
-        <article><span class="benefit-icon">01</span><h3>Recruiter-friendly</h3><p>Clear hierarchy and simple structure make important experience easier to scan.</p></article>
-        <article><span class="benefit-icon">02</span><h3>Made to edit</h3><p>Start with a strong visual system instead of rebuilding your resume from a blank page.</p></article>
-        <article><span class="benefit-icon">03</span><h3>Built for developers</h3><p>Space for projects, skills, links and measurable impact without visual clutter.</p></article>
-        <article><span class="benefit-icon">04</span><h3>Secure checkout</h3><p>Orders use server-owned pricing and backend payment verification through Razorpay.</p></article>
-      </div>
+      <div class="section-heading centered"><span class="eyebrow">WHY RESUMECRAFT</span><h2>Less formatting.<br /><span>More focus on your story.</span></h2></div>
+      <div class="benefit-grid"><article><span class="benefit-icon">01</span><h3>Recruiter-friendly</h3><p>Clear hierarchy and simple structure make important experience easier to scan.</p></article><article><span class="benefit-icon">02</span><h3>Made to edit</h3><p>Start with a strong visual system instead of rebuilding your resume from a blank page.</p></article><article><span class="benefit-icon">03</span><h3>Made for job seekers</h3><p>Space for projects, skills, links and measurable impact without visual clutter.</p></article><article><span class="benefit-icon">04</span><h3>Verified downloads</h3><p>Downloads unlock only after the payment gateway confirms payment or an admin verifies a UPI transfer.</p></article></div>
     </section>
-
-    <section class="quote-section section">
-      <div class="quote-mark">“</div>
-      <blockquote>A great resume should make your experience easier to understand — not harder to find.</blockquote>
-      <span>ResumeCraft design principle</span>
-    </section>
-
+    <section class="quote-section section"><div class="quote-mark">“</div><blockquote>A great resume should make your experience easier to understand — not harder to find.</blockquote><span>ResumeCraft design principle</span></section>
     <section id="faq" class="section faq-section">
-      <div class="section-heading centered">
-        <span class="eyebrow">QUESTIONS</span>
-        <h2>Before you buy</h2>
-      </div>
+      <div class="section-heading centered"><span class="eyebrow">QUESTIONS</span><h2>Before you buy</h2></div>
       <div class="faq-list">
-        <details><summary>Is the payment secure?</summary><p>Yes. Checkout is handled by Razorpay and payment signatures are verified by the backend before a purchase is marked successful.</p></details>
+        <details><summary>Which payment methods are available?</summary><p>You can pay using Razorpay Checkout or UPI. UPI payments require you to submit the transaction reference and wait for manual verification before the download is unlocked.</p></details>
+        <details><summary>When will my UPI download unlock?</summary><p>After paying, submit the UTR shown in your UPI app. ResumeCraft verifies the credit in the merchant bank or UPI account before approving the order. A UTR by itself is not proof of payment.</p></details>
         <details><summary>Can I use the template more than once?</summary><p>Yes. The template is designed to be adapted for multiple job applications.</p></details>
-        <details><summary>Is the resume ATS-friendly?</summary><p>The design uses a straightforward structure and readable hierarchy intended to work well with common applicant-tracking workflows.</p></details>
-        <details><summary>What happens after payment?</summary><p>Your payment is verified by the backend, the order is stored, and a protected download link is generated. The link expires after 7 days and is limited to 5 downloads.</p></details>
+        <details><summary>How long is the download link valid?</summary><p>Protected download links expire after 7 days and allow up to 5 downloads.</p></details>
       </div>
     </section>
   </main>
+  <footer><div class="footer-main"><a class="brand" href="#"><span class="brand-mark">R</span>ResumeCraft</a><p>Premium career resources for people building what’s next.</p><button class="nav-cta" onclick="scrollToProduct()">Get the template</button></div><div class="footer-bottom"><span>© 2026 ResumeCraft</span><span>Secure payments · Razorpay + UPI</span></div></footer>
 
-  <footer>
-    <div class="footer-main">
-      <a class="brand" href="#"><span class="brand-mark">R</span> ResumeCraft</a>
-      <p>Premium career resources for people building what’s next.</p>
-      <button class="nav-cta buy-button" onclick="scrollToProduct()">Get the template</button>
-    </div>
-    <div class="footer-bottom"><span>© 2026 ResumeCraft</span><span>Secure payments · Built for the modern job search</span></div>
-  </footer>
-
-  <div id="successModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-    <div class="modal-card">
-      <div class="success-icon">✓</div>
-      <span class="eyebrow">PAYMENT VERIFIED</span>
-      <h3 id="successTitle">You're all set.</h3>
-      <p>Your payment has been verified successfully. Your protected product download is ready below.</p>
-      <div class="receipt">
-        <div><span>Order ID</span><strong id="orderId"></strong></div>
-        <div><span>Payment ID</span><strong id="paymentId"></strong></div>
-        <div><span>Amount</span><strong>₹<span id="amount"></span></strong></div>
-        <div><span>Date</span><strong id="date"></strong></div>
+  <div id="checkoutModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card checkout-card">
+      <span class="eyebrow">SECURE CHECKOUT</span><h3 id="checkoutTitle">Choose payment method</h3>
+      <p id="checkoutProductName">Selected template</p><div class="checkout-amount" id="checkoutAmount">₹49</div>
+      <div id="paymentChoices" class="modal-actions">
+        <button id="razorpayChoice" class="primary-btn full-btn" type="button">Pay with Razorpay</button>
+        <button id="upiChoice" class="secondary-modal-btn" type="button">Pay with UPI</button>
+        <button class="secondary-modal-btn" type="button" onclick="closeCheckout()">Cancel</button>
       </div>
-      <div class="modal-actions">
-        <button id="downloadButton" class="primary-btn full-btn" type="button">Download your pack</button>
-        <button class="secondary-modal-btn" type="button" onclick="closeModal()">Done</button>
+      <div id="upiFlow" hidden>
+        <p class="upi-instruction">Scan this QR code with any UPI app, or open your preferred UPI app directly.</p>
+        <div id="upiQrCanvas" class="upi-qr"></div>
+        <div class="upi-box"><span>Pay to</span><strong id="upiPayee"></strong><span>Amount</span><strong id="upiAmount">₹49.00</strong><span>Order reference</span><strong id="upiOrderNumber"></strong></div>
+        <button id="upiOpenApp" class="primary-btn full-btn" type="button">Open UPI app</button>
+        <label class="utr-label" for="upiReference">UPI transaction reference / UTR</label>
+        <input id="upiReference" class="utr-input" type="text" maxlength="35" placeholder="Enter UTR after payment" autocomplete="off" />
+        <button id="submitUtrButton" class="primary-btn full-btn" type="button">Submit UTR for verification</button>
+        <button id="checkUpiStatusButton" class="secondary-modal-btn full-btn" type="button">Check payment status</button>
+        <p id="upiPaymentMessage" class="upi-message" role="status" aria-live="polite">Your download remains locked until payment is verified.</p>
+        <button class="secondary-modal-btn full-btn" type="button" onclick="closeCheckout()">Close</button>
       </div>
     </div>
   </div>
-
-
-  <div id="upiModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="upiTitle">
-    <div class="modal-card">
-      <span class="eyebrow">OPTIONAL SUPPORT</span>
-      <h3 id="upiTitle">Support ResumeCraft with UPI</h3>
-      <p>You can download every template for free. If you found it useful, you can optionally support the project with a UPI payment.</p>
-      <div class="upi-box">
-        <span>UPI ID</span>
-        <strong id="upiId">Add your UPI ID</strong>
-        <small>Send ₹49 (optional) using your UPI app.</small>
-      </div>
-      <div class="modal-actions">
-        <button id="upiPayButton" class="primary-btn full-btn" type="button">Open UPI app</button>
-        <button class="secondary-modal-btn" type="button" onclick="closeUpiModal()">Maybe later</button>
-      </div>
+  <div id="successModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-card"><div class="success-icon">✓</div><span class="eyebrow">PAYMENT VERIFIED</span><h3 id="successTitle">You're all set.</h3><p>Your payment has been verified and your protected template download is ready.</p>
+      <div class="receipt"><div><span>Order ID</span><strong id="orderId"></strong></div><div><span>Payment reference</span><strong id="paymentId"></strong></div><div><span>Amount</span><strong>₹<span id="amount"></span></strong></div><div><span>Date</span><strong id="date"></strong></div></div>
+      <div class="modal-actions"><button id="downloadButton" class="primary-btn full-btn" type="button">Download template</button><button class="secondary-modal-btn" type="button" onclick="closeModal()">Done</button></div>
     </div>
   </div>
   <script src="script.js"></script>
