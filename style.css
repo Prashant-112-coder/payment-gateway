@@ -380,3 +380,6 @@ footer { padding: 55px 24px 24px; border-top: 1px solid var(--line); }
 .catalog-actions{display:grid;gap:8px;min-width:150px}.catalog-actions .secondary-modal-btn{padding:10px 13px;font-size:.72rem}.catalog-support{width:100%}
 
 .checkout-card{max-height:90vh;overflow:auto}.checkout-amount{margin:14px 0 24px;font:800 2rem Manrope;color:#fff}.upi-instruction{font-size:.86rem}.upi-qr{display:grid;place-items:center;min-height:220px;padding:10px;background:#fff;border-radius:14px}.upi-qr canvas{max-width:100%;height:auto!important}.utr-label{display:block;margin:18px 0 7px;color:#d8deea;font-size:.78rem;font-weight:700}.utr-input{width:100%;padding:13px 14px;color:#fff;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:10px;outline:none}.utr-input:focus{border-color:var(--accent)}.upi-message{color:var(--muted);font-size:.8rem;line-height:1.6}.catalog-note{margin-bottom:28px}.catalog-actions{min-width:0}.catalog-buy{white-space:nowrap}.catalog-footer{align-items:center}
+
+.checkout-feedback{min-height:22px;margin:12px 0;color:#b9c4d8;font-size:.82rem;line-height:1.5}.checkout-feedback[data-state="error"]{color:#ff9f9f}.checkout-feedback[data-state="success"]{color:#75e5b1}.checkout-feedback[data-state="loading"]{color:#b5bfd1}button:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}
