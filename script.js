@@ -184,4 +184,4 @@ window.startUpi=startUpi;
 document.getElementById("submitUtrButton")?.addEventListener("click",submitUtr);
 document.getElementById("checkUpiStatusButton")?.addEventListener("click",checkUpiStatus);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeCheckout();}});
-document.addEventListener("DOMContentLoaded",loadProducts);
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",loadProducts,{once:true});}else{loadProducts();}
