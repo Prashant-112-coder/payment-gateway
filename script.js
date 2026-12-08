@@ -10,6 +10,7 @@ async function api(path,options={}){
   if(!response.ok) throw new Error(data.message||"Payment service error.");
   return data;
 }
+function checkoutFeedback(message,state=""){const el=document.getElementById("checkoutFeedback");if(el){el.textContent=message;el.dataset.state=state;}}
 function status(message,state=""){
   const el=document.getElementById("paymentStatus");
   if(el){el.textContent=message;el.dataset.state=state;}
@@ -76,7 +77,7 @@ function setCheckoutBusy(busy){
 }
 async function startRazorpay(){
   let c;try{c=validateCustomer();}catch(e){status(e.message,"error");return;}
-  setCheckoutBusy(true);status("Preparing secure Razorpay checkout…","loading");
+  setCheckoutBusy(true);checkoutFeedback("Connecting to Razorpay…","loading");status("Preparing secure Razorpay checkout…","loading");
   try{
     const key=await api("/api/razorpay-key",{method:"GET",headers:{}});
     const order=await api("/create-order",{method:"POST",headers:{"X-Idempotency-Key":crypto.randomUUID?crypto.randomUUID():"rc_"+Date.now()},body:JSON.stringify({productId:activeProduct.id,customer:c})});
@@ -99,12 +100,12 @@ async function startRazorpay(){
       modal:{ondismiss:()=>{setCheckoutBusy(false);status("Checkout closed. You can try again.","");}}
     });
     checkout.on("payment.failed",e=>{setCheckoutBusy(false);status(e?.error?.description||"Payment failed. Please retry.","error");});
-    checkout.open();
-  }catch(e){status(e.message,"error");setCheckoutBusy(false);}
+    checkout.open();checkoutFeedback("Razorpay checkout opened. Complete payment in the secure window.","success");
+  }catch(e){checkoutFeedback("Razorpay could not start: "+e.message,"error");status(e.message,"error");setCheckoutBusy(false);}
 }
 async function startUpi(){
   let c;try{c=validateCustomer();}catch(e){status(e.message,"error");return;}
-  setCheckoutBusy(true);status("Creating your UPI payment request…","loading");
+  setCheckoutBusy(true);checkoutFeedback("Creating your UPI payment request…","loading");status("Creating your UPI payment request…","loading");
   try{
     const data=await api("/upi/create-intent",{method:"POST",body:JSON.stringify({productId:activeProduct.id,customer:c})});
     currentUpiOrder={orderNumber:data.orderNumber,accessToken:data.accessToken};
@@ -124,11 +125,11 @@ async function startUpi(){
     }
     document.getElementById("paymentChoices").hidden=true;
     document.getElementById("upiFlow").hidden=false;
-    status("UPI payment request created. Complete the payment and submit the UTR.","loading");
+    status("UPI payment request created. Complete the payment and submit the UTR.","loading");checkoutFeedback("UPI request created. Scan the QR code or open your UPI app.","success");
   }catch(e){
     const message=document.getElementById("upiPaymentMessage");
     if(message)message.textContent="UPI could not start: "+e.message;
-    status("UPI could not start: "+e.message,"error");
+    status("UPI could not start: "+e.message,"error");checkoutFeedback("UPI could not start: "+e.message,"error");
     document.getElementById("paymentChoices").hidden=false;
     document.getElementById("upiFlow").hidden=true;
   }
@@ -177,8 +178,8 @@ function showSuccess(orderId,paymentId,amount,downloadUrl){
 }
 function closeModal(){hideModal("successModal");}
 function scrollToProduct(){document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});}
-document.getElementById("razorpayChoice")?.addEventListener("click",startRazorpay);
-document.getElementById("upiChoice")?.addEventListener("click",startUpi);
+const razorpayButton=document.getElementById("razorpayChoice");if(razorpayButton)razorpayButton.onclick=startRazorpay;
+const upiButton=document.getElementById("upiChoice");if(upiButton)upiButton.onclick=startUpi;
 // Expose checkout handlers for the explicit inline fallback in the HTML.
 window.startUpi=startUpi;
 document.getElementById("submitUtrButton")?.addEventListener("click",submitUtr);
